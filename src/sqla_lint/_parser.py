@@ -255,9 +255,7 @@ class _QueryVisitor(ast.NodeVisitor):
                 self.visit(gen.iter)
         self._loop_depth -= 1
 
-    def _visit_comp(
-        self, elt: ast.expr, generators: list[ast.comprehension]
-    ) -> None:
+    def _visit_comp(self, elt: ast.expr, generators: list[ast.comprehension]) -> None:
         """Shared traversal for list/set/generator comprehensions.
 
         The first generator's ``iter`` is evaluated once in the enclosing
