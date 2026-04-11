@@ -1,4 +1,4 @@
-.PHONY: format lint type-check
+.PHONY: format lint type-check check build publish
 
 format:
 	uv run ruff format src/
@@ -10,3 +10,9 @@ type-check:
 	uv run ty check src/
 
 check: lint format type-check
+
+build:
+	uv build
+
+publish:
+	uv publish
